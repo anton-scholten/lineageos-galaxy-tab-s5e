@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1796732673,
+    "type": "unofficial",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "lineage-24.0-20261208-UNOFFICIAL-gts4lvwifi.zip",
+        "sha256": "e6f743b4702e9304a0a704e0b68e8e2bd16c9ebaae5c334dfb203a9ad7df6fb8",
+        "size": 1162718538,
+        "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261208/lineage-24.0-20261208-UNOFFICIAL-gts4lvwifi.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37
+      }
+    ]
+  },
+  {
     "datetime": 1795368761,
     "type": "unofficial",
     "version": "24.0",
@@ -24,21 +39,6 @@
         "sha256": "5b7813fddd838b53cc474722d1d3c81ae0c1a2efc473d8b2aefcb3d18a732363",
         "size": 1162478612,
         "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261120/lineage-24.0-20261120-UNOFFICIAL-gts4lvwifi.zip",
-        "os_patch_level": "2026-11-01",
-        "os_sdk_level": 37
-      }
-    ]
-  },
-  {
-    "datetime": 1794805179,
-    "type": "unofficial",
-    "version": "24.0",
-    "files": [
-      {
-        "filename": "lineage-24.0-20261116-UNOFFICIAL-gts4lvwifi.zip",
-        "sha256": "fe4d1e8ec3459c5414087808d2397f5a16d75de1c38fb19741fff0618da6b660",
-        "size": 1162429867,
-        "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261116/lineage-24.0-20261116-UNOFFICIAL-gts4lvwifi.zip",
         "os_patch_level": "2026-11-01",
         "os_sdk_level": 37
       }
