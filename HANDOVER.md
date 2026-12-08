@@ -6,15 +6,15 @@ Read this first, then the end of [WORKLOG.md](WORKLOG.md) for recent detail (it 
 Unofficial LineageOS 23.2 (Android 16) and 24 (Android 17) on the Samsung Galaxy Tab S5e: SM-T720/T720N
 (`gts4lvwifi`) and SM-T725/C/N/T727* (`gts4lv`). Official LineageOS stops at 22.2 (4.9 kernel).
 
-## Where things stand (2026-11-22)
+## Where things stand (2026-12-08)
 
 Both versions are released for both models and update **over the air** (GitHub releases + `ota/` feeds on GitHub
-Pages, [RELEASING.md](RELEASING.md)). Current releases: 24 `v24.0-20261122` (November 2026 ASB; OTA feed 20261122 / 20261120 / 20261116) and 23.2 frozen at
+Pages, [RELEASING.md](RELEASING.md)). Current releases: 24 `v24.0-20261208` (December 2026 ASB; OTA feed 20261208 / 20261122 / 20261120) and 23.2 frozen at
 `v23.2-20261026` (feed 20261026 / 20261022 / 20261019). Only the latest release is kept in `/mnt/build/releases/`.
 
 | Area | State |
 |---|---|
-| Wi-Fi (SM-T720) | Owner's daily tablet on 24.0-20261022; OTA 20261019 → 20261022 verified; double tap to wake, Updater links and Firefox (no more resume crashes) confirmed |
+| Wi-Fi (SM-T720) | Owner's tablet: clean install of 24.0-20261208 (from luk's 4.19 eval build), checked 2026-12-08 |
 | LTE | Users report 23.2 and 24 working, incl. mobile data on 24 (radio HAL 1.4). Known issue: Dolby Atmos (waiting for logs). Not fixable: SIM on/off switch (needs radio HAL 1.5), VoLTE/VoWiFi |
 | Forks | See [REPO-SETUP.md](REPO-SETUP.md) and `scripts/check-pins.sh`. Kernel `a668db21f3cf` (23.2) / `4d88c14d44e2` (24, + LZ4 zram, vidc 4K60 load fix, DT2W in AOD, 8 security backports); device `f4c18f4` (23.2) / `6150e11` (24); frameworks/av fork `8ba1024bfc` (24, 10-bit thumbnails); Launcher3 fork (issue #6) |
 | Upstream | [UPSTREAM.md](UPSTREAM.md): fixes owed to LineageOS and krazey (ExyHyperBrick), none reported yet |
@@ -51,9 +51,13 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
   them. ⚠️ His tree now mounts `/metadata` from `omr` (p55) instead of `hidden` (p54): a dirty update of the tablet
   loses the metadata encryption key unless p54 is first copied to p55 from recovery, otherwise data must be wiped.
   Next: owner reviews and sends L4/L5, plus the L10 process_madvise note (UPSTREAM.md).
-- **Next 24 build:** kernel `4d88c14d44e2` with 8 security backports (UPSTREAM 17: CVE-2025-38352, CVE-2024-36971,
-  CVE-2024-50302, CVE-2024-53197, CVE-2026-21385 + kgsl/adsprpc UAFs); boot-tested on the SM-T720 as a test boot
-  image (`~/work/boot-backup/boot-20261123-1601-sec.img`, backup `...-before-sec.img`).
+- **Released 2026-12-08:** `v24.0-20261208` (December ASB, kernel `4d88c14d44e2` with 8 security backports
+  (UPSTREAM 17), LineageOS's exFAT/vfat fsck changes in vold `3e44860c39`, LineageOS merges in frameworks/av
+  `7b3950cbf3`, compat `9fb84fbd88`, Bluetooth `a3f9db83c1`), both models, feeds live. Wi-Fi zip clean-installed on
+  the SM-T720. Open: OTA 20261122 → 20261208 not tested; check recents for lag (LineageOS enabled
+  `enable_recents_window_blur`).
+- **Next 24 build:** `repo sync`, re-merge LineageOS into the forks (sync rebases or resets local merges: push them
+  before syncing again), check for the January ASB.
 - **Released 2026-11-22:** `v24.0-20261122` (4K60 decode, 10-bit HEVC/AV1 thumbnails, half-size recents previews,
   rounded corners switch, DT2W in AOD, "Hey Google", LTE-only `enable_gl_backpressure=0`, recovery installer zip;
   kernel `b7f69bb8d4ef`, device `6150e11`, new frameworks/av fork `8ba1024bfc`), both models, feeds live. Wi-Fi zip
@@ -69,7 +73,7 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
 - **Released 2026-11-09:** `v24.0-20261109` (volume panel fix, verified on the SM-T720), feeds live.
 - **Released 2026-11-05:** `v24.0-20261105`, feeds live. #5 and #6 verified on the SM-T720 (WORKLOG); confirm with the
   reporters. Next 24 build: `repo sync`, merge LineageOS into the Bluetooth and Launcher3 forks, check for a new ASB.
-0. Owner's SM-T720 is on the 24.0-20261026 release build (no root).
+0. Owner's SM-T720 is on the 24.0-20261208 release build (clean install 2026-12-08, no root).
 1. LTE Dolby Atmos: engine and files identical to Wi-Fi, AudioFX and Twelve ruled out (WORKLOG 2026-10-25); need a longer
    unfiltered capture from an LTE user (request drafted) to see whether profile switches reach the engine on LTE.
 2. Report upstream ([UPSTREAM.md](UPSTREAM.md)), krazey first: BPF `LD_IND` R1, fuse-bpf umask, MADV_PAGEOUT dirty bit,
@@ -82,7 +86,7 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
    tablet resumes about once a second when the Wi-Fi peer keeps a TCP keepalive (wireless adb); check normal idle wakeups.
 5. Open, low priority: cast test on a Miracast receiver; iPhone/CarPlay pairing; stock 4.9 `move_ptes()` has the same
    hardware-dirty pattern as the MADV_PAGEOUT bug (not seen in practice).
-6. **1 TB exFAT microSD not recognized: fixed in vold fork `b70cf8f`** (2026-11-15): skips fsck for cleanly unmounted
+6. **1 TB exFAT microSD not recognized: fixed in vold fork `b70cf8f`, now LineageOS's own version (Bestas, merged 2026-12-07; fork `3e44860c39`)** (2026-11-15): skips fsck for cleanly unmounted
    exFAT volumes (LineageOS #458; a longer timeout would trip the StorageManager watchdog). Tested with a 256 GB card
    (WORKLOG); ships in the next 24 release; ask the reporter to confirm with the 1 TB card. ⚠️ Until then: don't
    accept the format prompt, eject/reinsert or `sm mount public:<major>,<minor>`.

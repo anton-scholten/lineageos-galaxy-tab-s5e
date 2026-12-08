@@ -26,8 +26,11 @@ in the AI-charter format (CLAUDE.md). Checked 2026-11-14 against his trees and t
 
 | | What | Ours | State |
 |---|---|---|---|
-| L4 | App bubbles alongside desktop windowing (issue #5) | device `75119ab` + `6138f6e`; eval `aef5dfb` | **Fix verified** on his build 2026-11-15 (bubbles open with desktop windowing). Ready to send; may belong in LineageOS-wide config |
-| L5 | Keyguard avatar fits the 28dp status bar | device `83ab401`; eval `9a04c09` | **Fix verified** on his build 2026-11-15 (avatar fits the status bar). Ready to send |
+| L4 | App bubbles alongside desktop windowing (issue #5) | device `75119ab` + `6138f6e`; eval `aef5dfb` | Not for luk: LineageOS-wide. Not fixed in LineageOS (no Gerrit change 2026-11-24); would be a `vendor/lineage` `release/aconfig/cp2a/com.android.wm.shell` override, and Google's cp2a disables it on purpose, so may be declined. Owner's call |
+| L5 | Keyguard avatar fits the 28dp status bar | device `83ab401`; eval `9a04c09` | Not for luk: LineageOS-wide. Being fixed in LineageOS by [vendor_lineage 513076](https://review.lineageos.org/c/LineageOS/android_vendor_lineage/+/513076) (tablet status bar 38dp, open 2026-11-24; Bruno asked for that instead of the abandoned avatar-size changes 511852/513015). gts4lv gets `overlay/tablet`; drop ours when it merges |
+| L13 | Audio crackle when a second sound plays: `audio_hw.cpp` holds `gStreamsLock` over the blocking write | eval device `85f8e17` | **Fix verified** on his build 2026-11-24 (5 underruns vs 8,000+, owner hears no crackle). Pushed to our forks' `luk-4.19` branch 2026-11-24, links given to luk |
+| L14 | No thumbnails for 10-bit HEVC/AV1 (MediaProvider/Gallery) | eval frameworks/av `a14dd4dddb` (= our `8ba1024bfc`) + `09af23b859` (`c2.qti` 10-bit through a surface) | **Fix verified** 2026-11-24, all 8 test formats. frameworks/av, so LineageOS Gerrit rather than his tree; our 24 doesn't need `09af23b859` |
+| L15 | 4K60 plays at 11 fps: vidc rejects decoders above `max-hw-load` (SKU 1 1216800 < 1944000), players fall back to software | eval kernel `90acd1727a63` | **Fix verified** 2026-11-24 (~59 fps, `c2.qti.avc.decoder`). Pushed to our forks' `luk-4.19` branch 2026-11-24, links given to luk |
 | L10 | **No `process_madvise`/`MADV_COLD`/`MADV_PAGEOUT`** in his 4.19: ActivityManager's cached-app compaction is a silent no-op (`am compact full` leaves RSS unchanged) | kernel backport series `d1d5d61334d8`..`d76c88f3be02` (upstream `9c276cc65a58`, `1a4e58cce84e`, `0726b01e7045`, `ecb8ac8b1f14` + fixes) | Observation, not a bug; tell luk, his call. Our dirty-bit fix `72f6ca56842c` is 4.9-only |
 
 Not needed on his tree: AOD DOZE (2, he made the same change), thermal/wakeup sepolicy, kernel 4/4b/4c/4d/4e (his

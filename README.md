@@ -53,7 +53,7 @@ have:
 - **Faster, reliable microSD mounting** (24, from 20261116): exFAT cards that were ejected cleanly mount without the
   full file system check, which on a large, full card (1 TB) could exceed Android's 45 s limit and make the card show
   as unmountable ([LineageOS #458](https://github.com/LineageOS/issues/issues/458)). Cards that were not ejected
-  cleanly are still checked.
+  cleanly are still checked. From 20261208 this is LineageOS's own version of the fix.
 - **Rounded screen corners switch** (24, from 20261122): *Settings → Display → Other display controls*. Applies after a
   restart.
 - **Recovery installer zip** (from 20261122): `recovery-installer-*.zip` installs our recovery from another LineageOS
@@ -117,12 +117,12 @@ All forks use branch `lineage-24.0` (and `lineage-23.2` for 23.2).
 
 | Part | Fork | What |
 |---|---|---|
-| Kernel (GPL-2.0, same for 23.2 and 24) | [android_kernel_samsung_sdm670](https://github.com/anton-scholten/android_kernel_samsung_sdm670) | The ExyHyperBrick series (eBPF at Linux 5.15 level, `close_range`, `epoll_pwait2`, FUSE-BPF, userfaultfd, uclamp, PSI) ported onto the Tab S5e kernel, plus an SELinux policy-loading fix, a BPF fix (charging status), EROFS, a FUSE-BPF fix (app storage) a memory fix (apps losing memory after background compaction, e.g. Firefox crashing when reopened), LZ4 for compressed memory, 4K 60 fps video decoding and double tap to wake in the always-on display (24) |
+| Kernel (GPL-2.0, same for 23.2 and 24) | [android_kernel_samsung_sdm670](https://github.com/anton-scholten/android_kernel_samsung_sdm670) | The ExyHyperBrick series (eBPF at Linux 5.15 level, `close_range`, `epoll_pwait2`, FUSE-BPF, userfaultfd, uclamp, PSI) ported onto the Tab S5e kernel, plus an SELinux policy-loading fix, a BPF fix (charging status), EROFS, a FUSE-BPF fix (app storage) a memory fix (apps losing memory after background compaction, e.g. Firefox crashing when reopened), LZ4 for compressed memory, 4K 60 fps video decoding, double tap to wake in the always-on display and kernel security fixes (CVE-2025-38352, CVE-2024-36971 and others) (24) |
 | Device tree | [android_device_samsung_gts4lv-common](https://github.com/anton-scholten/android_device_samsung_gts4lv-common) | Android 16/17 bring-up, OMR `/metadata`, SELinux, always-on display, double tap to wake, tablet defaults, storage without sdcardfs, OTA feed and Updater links, app bubbles, the volume tile, the rounded corners switch, "Hey Google", half-resolution recents previews and the LTE recents lag fix (24) |
 | Blobs | [proprietary_vendor_samsung_gts4lv-common](https://github.com/anton-scholten/proprietary_vendor_samsung_gts4lv-common) | TheMuppets' 22.2 blobs + patched Wi-Fi Display library; 24 also relinks two blobs to the newer audio libraries |
 | Bluetooth | [android_packages_modules_Bluetooth](https://github.com/anton-scholten/android_packages_modules_Bluetooth) | Restores `bluetooth.hci.disabled_commands` (pairing crash) |
 | Launcher | [android_packages_apps_Launcher3](https://github.com/anton-scholten/android_packages_apps_Launcher3) | 23.2 only: centres the 3-button navigation bar when the taskbar is turned off (LineageOS has the fix in 24) |
-| 24 only | [system/core](https://github.com/anton-scholten/android_system_core), [system/vold](https://github.com/anton-scholten/android_system_vold), [frameworks/av](https://github.com/anton-scholten/android_frameworks_av), [hardware/lineage/compat](https://github.com/anton-scholten/android_hardware_lineage_compat), [device/qcom/sepolicy_vndr](https://github.com/anton-scholten/android_device_qcom_sepolicy_vndr) | Old-kernel `/data` encryption keyring (core, vold), exFAT check only for cards not ejected cleanly (vold), thumbnails for 10-bit HEVC and AV1 video (av), Wi-Fi Display shim link fix (compat), one stale SELinux rule against a new Android 17 `neverallow` (sepolicy_vndr) |
+| 24 only | [system/core](https://github.com/anton-scholten/android_system_core), [system/vold](https://github.com/anton-scholten/android_system_vold), [frameworks/av](https://github.com/anton-scholten/android_frameworks_av), [hardware/lineage/compat](https://github.com/anton-scholten/android_hardware_lineage_compat), [device/qcom/sepolicy_vndr](https://github.com/anton-scholten/android_device_qcom_sepolicy_vndr) | Old-kernel `/data` encryption keyring (core, vold), exFAT check only for cards not ejected cleanly (vold, LineageOS's version from 20261208), thumbnails for 10-bit HEVC and AV1 video (av), Wi-Fi Display shim link fix (compat), one stale SELinux rule against a new Android 17 `neverallow` (sepolicy_vndr) |
 
 ## Building (developers)
 

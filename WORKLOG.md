@@ -2209,3 +2209,102 @@ themselves, not for a plain sideload.
   audio output OK. Two unrelated messages, noted for later: one-time `WARNING ... softirq.c:159` from
   `hrtimer_quiesce_cpu` -> `__migrate_hrtimers` -> `local_bh_enable` in an IPI (Qualcomm CPU isolation), and
   `cdsprpcd: fastrpc_get_info_from_dsp ... err 0xffffffff` (cdsp capability query). Pushed kernel `4d88c14d44e2`.
+
+## 2026-11-23 — luk's 4.19 build 20261123 on the SM-T720 (owner-approved wipe)
+
+- Installed: `fastboot flashall` from our 24 recovery's fastbootd wrote everything except recovery (the header kept
+  showing our 24.0 (20261122)); `heimdall flash --RECOVERY` from Download mode fixed it. ⚠️ Format data (his `/data` is
+  f2fs + fscrypt v2 + metadata encryption), MindTheGapps 17 sideloaded. Booted: `24.0-20261123`, kernel
+  `4.19.325-...ge778264285b4`, enforcing, no tombstones.
+- OK: Wi-Fi, Bluetooth (pair/send), camera (front/back, photo/video), 21 sensors, Dolby (DAX3), Widevine **L1**
+  (Athena app), SD card, charging, DT2W. GPS: works outdoors (72 SV reports, 74 fixes, ~10 m); indoors the engine
+  returns status 2, which first looked like a fault. `vendor_hal_gnss_qti` still gets `{ create } tclass=socket`
+  denials (luk's QVA domain, legacy-um grants sockets only to `hal_gnss`): harmless, no patch.
+- Audio crackle when a second sound plays (volume panel sample, UI sounds): his `audio.primary.qcom` wrapper (SoundBooster
+  TDM, device `3faaaae`) holds the global `gStreamsLock` across `gSb.exe()` and the blocking `gStockOutWrite()`, so the
+  low-latency output underruns (8,000+ underruns). Fix (eval branch, uncommitted): take the lock only for the
+  `gStreams` lookup (`std::map` references stay valid; `gMode`/`gOrientation*` are atomics). Pushed module + audio HAL
+  restart: 5 underruns, owner confirms no crackle. Note: restarting the audio HAL drops SamsungDAP's session-0 effect
+  until reboot ("Dolby makes no difference" was that, not a bug).
+- 4K60 (Miami, H.264 61 Mbit/s): **11 fps** in Gallery. His 4.19 `techpack/video-legacy` rejects the session
+  (`H/W is overloaded. needed: 1944000 max: 1216800` -> `msm_vdec_s_fmt: session not supported`) and the codec list
+  caps `c2.qti.avc.decoder` at 979200 blocks/s (4K30), so ExoPlayer falls back to software. Needs our "accept above
+  estimate" equivalent + a higher codec-list limit (to do).
+- Thumbnails (synthetic clips in `~/work/testclips2/`): 8-bit H.264/HEVC/VP9/AV1 and H.264 4K60 OK; 10-bit HEVC and
+  10-bit AV1 failed (no frameworks/av fix in his tree). Our `8ba1024bfc` cherry-picked (frameworks/av branch
+  `eval-av-thumbs`) fixes 10-bit AV1; 10-bit HEVC still fails with `C2Buffer precond fail` (QTI Codec2 block-model
+  output). Testing LineageOS's `stagefright` soong flag `target_disable_thumbnail_block_model` in his BoardConfig.
+- Recents: right after a SurfaceFlinger restart it is as smooth as ours (18-27 missed / 8 drags); after ~45 min of
+  use it degraded to ~540 missed, ~1100 of ~1500 frames GPU-composed. `debug.sf.enable_gl_backpressure=0` makes it
+  worse on his build (166-182 missed) — don't carry our LTE setting over. On-device monitor
+  (`/data/local/tmp/mon.sh` -> `mon.txt`) records layers / SF / composer / launcher / SystemUI / kgsl memory every
+  2 min to find what grows.
+- Recents re-test on luk's build after 54 min SurfaceFlinger uptime: 28 / 25 missed, 191 / 142 janky, ~176 GPU
+  frames — same as fresh. Monitor (layers 107 -> 142, kgsl 189 -> 247-339 MB, SF/composer RSS flat) shows no steady
+  growth. The one bad measurement (~540 missed) came right after the 4K60 software-decode test and the bulk thumbnail
+  scan, most likely background load, not a leak. Monitor stopped.
+- 2026-11-24, luk fixes, all committed locally on eval branches (`Assisted-by`, not sent):
+  - Audio crackle: device `eval-419-20261123` `85f8e17` (streams lock only around the lookup).
+  - Thumbnails: the BoardConfig `target_disable_thumbnail_block_model` switch fixes 10-bit HEVC but breaks 10-bit AV1
+    (-38), so it was dropped. Instead frameworks/av `eval-av-thumbs`: `a14dd4dddb` (our 8-bit fallback) +
+    `09af23b859` (10-bit output from `c2.qti.*` decoders goes through `initSurface()`/GPU; QC2 can't output P010 and
+    refuses 8-bit for 10-bit streams). All 8 synthetic clips get thumbnails, 10-bit images match the 8-bit ones.
+  - 4K60: kernel `eval-419-vidc` `90acd1727a63`: decoder overload in `msm_vidc_load_resources()` /
+    `msm_vidc_check_mbps_supported()` only warns and sets `adjust_core_load` (SKU 1 `max-hw-load` 1216800 < 4K60
+    1944000). Miami in Glimpse: `c2.qti.avc.decoder`, 2912 frames in 49.6 s = ~59 fps (was 11). The codec-list
+    979200 limit is not the blocker (ours is the same). Boot backup `~/work/boot-backup/boot-419-20261124-1223-before-vidc.img`.
+  - Patches for owner review in `~/work/luk-patches-20261124/` (device, kernel, frameworks_av; `Assisted-by`
+    trailers, the frameworks/av 8-bit fallback's `Co-Authored-By` replaced in the patch file).
+  - First boot after the vidc flash **panicked** (~80 s): ADSP glink "intent request timed out" from 17 s, then
+    `Fatal error on adsp` (glink_channel_migration assertion), modem/WCSS watchdog bite, `icnss: FW is in bad state`,
+    `Timed out waiting for error ready: modem!` -> panic. Not vidc (no video at boot). The boot before had a
+    15 s system_server pre-watchdog. 3 further reboots clean, 1 panic in ~10 boots on his build: intermittent,
+    report to luk as an observation with the last_kmsg (`~/work/panic/lk.txt`).
+  - Health after 13 h: deep sleep fine (0.6% awake, 21 mAh screen-off), no tombstones, no denials, fingerprint
+    HAL up with 1 print enrolled.
+  - Pushed device `85f8e17` (with L4 `4ad713e`, L5 `37114fe`) and kernel `90acd1727a63` to branch `luk-4.19` in our forks for luk to pick.
+  - L4/L5 are LineageOS-wide, not for luk: L5 is covered by open vendor_lineage 513076 (tablet status bar height); L4 has no LineageOS change (vendor/lineage cp2a override, may be declined).
+
+## 2026-12-02
+
+- December ASB not available: Google's bulletin comes out Monday 2026-12-07 (2026-12-01 page 404); LineageOS only
+  has the placeholder manifest change 511721 (topic `C_asb_2026-12`, open). Tree stays on SPL 2026-11-01.
+- `repo sync -c` of the 24 tree (log `~/work/sync-24-20261202b.log`): new LineageOS fork `system/zygote` needed
+  `repo sync --force-sync system/zygote` once. 166 upstream commits since 2026-11-22 in `~/work/upstream-20261202.txt`;
+  relevant: WebView 158.0.8127.92, frameworks/base (notification shade/system bars, brightness reload on display
+  change, audio strategies retry), recents window blur enabled (vendor/lineage), Launcher3 recents fixes, recovery
+  sideload memory, LineageParts rotation, hardware/samsung SPen reconnect after BT re-enable.
+- Fork upstreams: Bluetooth, system/core, vold, device (22.2), kernel (22.2), vendor up to date. Merged LineageOS
+  locally (not pushed): frameworks/av `f6e4b8678a` (DTS/AC3 extractors, DrmHalHidl secure decoder fallback,
+  MediaCodecBuffer), compat `fa631c8` (libutils PropertyMap/String8, libcomparetf2). sepolicy_vndr legacy-um: 7 behind,
+  6 are luk's 4.19 sdm710 moves (skipped as before) + `526280b4` Listen wakeup label (bolero path, not on our 4.9).
+
+## 2026-12-07
+
+- December ASB out (bulletin up, LineageOS SPL string `2026-12-01`, 22 changes in topic `C_asb_2026-12`, merged
+  2026-12-02). `repo sync -c`: 5 new ASB forks (system/apex, modules ImsStack/Media/CellBroadcastService/
+  CrashRecovery) needed `--force-sync` once (clean before). The sync reset the local frameworks/av merge; merged
+  LineageOS again on fresh fork tips (local, not pushed): frameworks/av `e0dda33736` (+ ASB MPEG4Extractor
+  fragmentedRead, C2SoftApvDec OOB), compat `b7096dc`, Bluetooth `7abc15ce5e` (a2dp AAC offload bitrate cap).
+- Bulletin: no kernel section this month; 2026-12-05 has only Arm Mali, Imagination (not our GPU) and one Qualcomm
+  closed-source component (firmware, Samsung only). Nothing to backport to the 4.9 kernel.
+
+## 2026-12-08
+
+- Fork upstream check: vold had 4 new LineageOS commits (Bestas: skip fsck for clean exFAT/vfat, force fsck_msdos on
+  dirty vfat, untrusted fsck timeout scaled with volume size). Its exFAT skip replaces our `b70cf8f` (same check):
+  merged with LineageOS's `fs/Exfat.cpp`, so the fork now differs from LineageOS only by the keyring fallback
+  (`3e44860c39`). Bluetooth/av/compat merges redone from the fork tips (`repo sync` had rebased/reset the local ones)
+  and all four pushed: frameworks/av `7b3950cbf3`, compat `9fb84fbd88`, Bluetooth `a3f9db83c1`, vold `3e44860c39`.
+  Device/kernel (22.2), vendor (Muppets), system/core: nothing new. Pins updated (check-pins OK).
+- Release build started 07:10 (`scripts/build-all.sh`, both models, December ASB `2026-12-01`, kernel `4d88c14d44e2`).
+- Builds done: Wi-Fi 07:10-11:10, LTE 11:10-13:56, release props verified, `SHA256SUMS` OK, SPL `2026-12-01`. Files in `/mnt/build/releases/24.0-20261208/`. Not yet tested on the tablet (it runs luk's 4.19 eval build).
+- Clean install of the Wi-Fi zip on the SM-T720 (from luk's 4.19 build: recovery dd'd from Android with sha check,
+  format data, sideload ROM + MindTheGapps). Checks after 51 min: `24-20261208`, SPL `2026-12-01`, release-keys,
+  kernel `4.9.337-g4d88c14d44e2`; fingerprint enrolled and unlocking (4 accepts, 0 HAL deaths), Bluetooth on/off,
+  21 sensors, audio threads up, no tombstones, 0 denials. One crash: AOSP DeskClock widget receiver NPE
+  (`DataModel.updateWidgetCount`, app not initialised yet during setup), upstream app, not ours.
+- Notes `release/NOTES-24.0-20261208.md`; draft release `v24.0-20261208` uploaded (9 files, sizes match). Next: owner publishes, then `ota-json.sh`.
+- Owner published `v24.0-20261208`. OTA feeds (`192add9`): 20261208 / 20261122 / 20261120 for both models, sha256
+  matches `SHA256SUMS`, download URLs answer; live on GitHub Pages after 45 s.
+- Deleted local `/mnt/build/releases/24.0-20261122/` (on GitHub Releases); README and HANDOVER updated for 20261208.
