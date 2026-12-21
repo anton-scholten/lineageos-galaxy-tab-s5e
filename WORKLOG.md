@@ -2308,3 +2308,27 @@ themselves, not for a plain sideload.
 - Owner published `v24.0-20261208`. OTA feeds (`192add9`): 20261208 / 20261122 / 20261120 for both models, sha256
   matches `SHA256SUMS`, download URLs answer; live on GitHub Pages after 45 s.
 - Deleted local `/mnt/build/releases/24.0-20261122/` (on GitHub Releases); README and HANDOVER updated for 20261208.
+
+## 2026-12-12 — Issue #8: Settings crash for a secondary user
+
+- Report (SM-T720): Settings crashes in any added user, `SecurityException: Caller not allowed` from
+  `TileUtils.getBundleFromUri`. Ours: `CornersSwitchProvider.call()` compared the caller with `SYSTEM_UID`, but Settings
+  in user 10 is uid 1001000. Shipped since 20261122 (corners switch).
+- Fix, device `e675b4e` (local, not pushed, not built): check `UserHandle.getAppId()`, and return an empty entry list
+  for non-system users (SystemUI runs only as user 0, so the overlay does nothing there). An empty
+  `createEntryControllers()` is not an option: `EntriesProvider.onCreate()` throws on it. TileUtils skips a provider
+  with empty entry data and does not fall back. Test on the next build: add a user, open Settings in it (no switch),
+  switch still works for the owner.
+
+## 2026-12-21 — Fork upstream check
+
+- New in LineageOS, merged locally (not pushed, not built):
+  - Bluetooth `770ac76b7e`: AOSP a2dp fix, session ended only when a codec reconfig restarts output (`16e42f5086`).
+  - frameworks/av `d4b3058ad1`: Bestas reverted LineageOS's HIDL routability patch for AOSP's fix (`a4cbc7eac8`,
+    all supported devices of a mix port routable on HIDL HALs). Ours is a HIDL audio HAL: check speaker, headset, BT
+    and USB audio routing on the next build.
+  - sepolicy_vndr legacy-um `1535fb71` + `f84c1caf`: 11 commits (sdm845/msmsteppe labels, LSM wakeup node, two wfd
+    rules). One of them, luk's `f991fcf7`, switches sdm710 to the non-legacy sdm845 policy for his 4.19 port;
+    reverted in `f84c1caf`, so `SEPolicy.mk` is unchanged for our 4.9 build. Missed by the 2026-12-08 check.
+- Nothing new: device (common and both models), kernel, vendor (Muppets), system/core, vold, compat.
+- Device `e675b4e` (issue #8) still local too. Push all four before `repo sync`, then `check-pins.sh`.
