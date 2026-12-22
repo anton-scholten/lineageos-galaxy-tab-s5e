@@ -58,8 +58,9 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
   `enable_recents_window_blur`).
 - **Draft 2026-12-21:** `v24.0-20261221` (issue #8 fix device `e675b4e`, Bluetooth `770ac76b7e`, frameworks/av
   `d4b3058ad1`, sepolicy_vndr `f84c1caf` keeping the legacy sdm710 policy, LineageOS sync incl. tzdb 2026f; SPL still
-  `2026-12-01`, kernel unchanged `4d88c14d44e2`), both models, files in `/mnt/build/releases/24.0-20261221/`. Not
-  tested on the tablet. Next: test (OTA from 20261208, second user opens Settings, audio routing), owner publishes,
+  `2026-12-01`, kernel unchanged `4d88c14d44e2`), both models, files in `/mnt/build/releases/24.0-20261221/`. Local
+  update from 20261208 on the SM-T720 OK, issue #8 verified with a test user. Next: owner checks headset/Bluetooth
+  audio, publishes,
   `ota-json.sh`, reply on issue #8, delete `/mnt/build/releases/24.0-20261208/`.
 - **Next 24 build:** `repo sync` (push local fork merges first), re-merge LineageOS into the forks, January ASB.
 - **Released 2026-11-22:** `v24.0-20261122` (4K60 decode, 10-bit HEVC/AV1 thumbnails, half-size recents previews,

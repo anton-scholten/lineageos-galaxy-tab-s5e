@@ -63,15 +63,14 @@ SSH/GPG keys cannot sign Android builds.
    ```markdown
    Unofficial **LineageOS <version> (Android <n>)** for the Samsung Galaxy Tab S5e. Install guide, status and known issues: [README](https://github.com/anton-scholten/lineageos-galaxy-tab-s5e#readme).
 
-   **Coming from <previous build>: update over the air** (*Settings → System → Updater*), no data is erased.
-   (or: ⚠️ **This build needs a clean install, which erases all data**, and why)
+   (only if needed: ⚠️ **This build needs a clean install, which erases all data**, and why)
 
    **What's new since <previous date>**
    - **<Fix in user terms>.** <One line on the cause>.
 
    Kernel `<tag>`, device tree `<sha>`. Fixes owed upstream: [UPSTREAM.md](https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/blob/main/UPSTREAM.md).
    ```
-   Update the README in the same commit when the status, known issues or install steps change.
+   No "Coming from … update over the air" line (owner, 2026-12-22). Update the README in the same commit when the status, known issues or install steps change.
 4. **Draft** the GitHub release, tag `v<version>-<zip date>` (the date in the zip name), title
    `<YYYY-MM-DD> - LineageOS <version> (unofficial)`, all files of the folder:
    ```bash

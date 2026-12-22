@@ -1,7 +1,5 @@
 Unofficial **LineageOS 24 (Android 17)** for the Samsung Galaxy Tab S5e. Install guide, status and known issues: [README](https://github.com/anton-scholten/lineageos-galaxy-tab-s5e#readme).
 
-**Coming from 20261208, 20261122 or 20261120: update over the air** (*Settings → System → Updater*), no data is erased.
-
 **What's new since 2026-12-08**
 - **Settings no longer crashes for added users** ([#8](https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/issues/8)). The rounded corners switch only allowed the owner's Settings to read it; it is now hidden for other users, where it has no effect.
 - **Bluetooth audio**: no more dropouts when the audio codec settings change while music is playing.

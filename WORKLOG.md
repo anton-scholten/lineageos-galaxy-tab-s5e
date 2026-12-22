@@ -2340,3 +2340,12 @@ themselves, not for a plain sideload.
 - Notes `release/NOTES-24.0-20261221.md`; draft release `v24.0-20261221` uploaded (9 files, sizes match).
   Next: test (OTA from 20261208 is the best test; issue #8 with a second user; audio routing), owner publishes, then
   `ota-json.sh`, then reply on issue #8.
+- Owner: release notes drop the "Coming from … update over the air" line, now and in future (RELEASING.md template,
+  draft edited).
+- SM-T720 updated 20261208 -> 20261221 with Updater -> Local update (zip pushed, sha256 matched): boots,
+  `24.0-20261221`, release-keys, SPL `2026-12-01`, kernel `4d88c14d44e2`, no tombstones, no crashes.
+  Issue #8 verified: owner sees "Rounded screen corners" under Other display controls, toggling flips
+  `org.gts4lv.overlay.squarecorners` on and off; shell `content call` still gets `Caller not allowed`. Test user 10
+  (created, switched to, removed afterwards): Settings and Display open, no switch, no crash. Denials only from an
+  untrusted app (Syncthing) and one kernel `paramblk_device` read. Audio policy lists speaker, wired headset and
+  headphones; headset and Bluetooth routing still to be checked by the owner.
