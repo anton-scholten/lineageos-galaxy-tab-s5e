@@ -11,13 +11,13 @@ user docs, release notes, OTA feeds, local manifests and build scripts. It is no
   `lineage-24.0`), plus `lineage-22.2` as the base. This repo: `main` (current) and `lineage-23.2` (= tag
   `v23.2-20261008`). New work branches are deleted once merged.
 - Code lives in the forks (both branches unless noted): `anton-scholten/android_device_samsung_gts4lv-common`
-  (23.2 `f4c18f4`, 24 `6150e11`), `anton-scholten/android_kernel_samsung_sdm670` (ExyHyperBrick series + SELinux avtab
+  (23.2 `f4c18f4`, 24 `e675b4e`), `anton-scholten/android_kernel_samsung_sdm670` (ExyHyperBrick series + SELinux avtab
   fix + BPF ld_abs R2 fix + EROFS + fuse-bpf umask fix + MADV_PAGEOUT dirty fix + no resume CPU uevents, 23.2
   `a668db21f3cf`, 24 `4d88c14d44e2` = + LZ4 for zram + vidc 4K60 load fix + DT2W in AOD + security backports),
   `anton-scholten/proprietary_vendor_samsung_gts4lv-common` (23.2 `51de1d4`, 24 `1e0cce7`),
-  `anton-scholten/android_packages_modules_Bluetooth` (23.2 `f500ef4c4a`, 24 `a3f9db83c1`; LineageOS merged 2026-12-08), `anton-scholten/android_packages_apps_Launcher3`
+  `anton-scholten/android_packages_modules_Bluetooth` (23.2 `f500ef4c4a`, 24 `770ac76b7e`; LineageOS merged 2026-12-21), `anton-scholten/android_packages_apps_Launcher3`
   (23.2 only, `4be5887bda`; nav button fix, upstream in 24), and for 24 the
-  system/core, system/vold, frameworks/av (10-bit thumbnails, `7b3950cbf3`), hardware/lineage/compat and
+  system/core, system/vold, frameworks/av (10-bit thumbnails, `d4b3058ad1`), hardware/lineage/compat and
   device/qcom/sepolicy_vndr forks. `scripts/check-pins.sh`
   checks all pins. Device-tree changes go into the fork as commits.
 - Fixes owed upstream (LineageOS Gerrit, krazey) are tracked in [UPSTREAM.md](UPSTREAM.md); keep it current.

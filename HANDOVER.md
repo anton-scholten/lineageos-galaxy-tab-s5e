@@ -9,12 +9,12 @@ Unofficial LineageOS 23.2 (Android 16) and 24 (Android 17) on the Samsung Galaxy
 ## Where things stand (2026-12-08)
 
 Both versions are released for both models and update **over the air** (GitHub releases + `ota/` feeds on GitHub
-Pages, [RELEASING.md](RELEASING.md)). Current releases: 24 `v24.0-20261208` (December 2026 ASB; OTA feed 20261208 / 20261122 / 20261120) and 23.2 frozen at
+Pages, [RELEASING.md](RELEASING.md)). Current releases: 24 `v24.0-20261221` (December 2026 ASB; OTA feed 20261221 / 20261208 / 20261122) and 23.2 frozen at
 `v23.2-20261026` (feed 20261026 / 20261022 / 20261019). Only the latest release is kept in `/mnt/build/releases/`.
 
 | Area | State |
 |---|---|
-| Wi-Fi (SM-T720) | Owner's tablet: clean install of 24.0-20261208 (from luk's 4.19 eval build), checked 2026-12-08 |
+| Wi-Fi (SM-T720) | Owner's tablet: 24.0-20261221 (Updater local update from 20261208), checked 2026-12-22 |
 | LTE | Users report 23.2 and 24 working, incl. mobile data on 24 (radio HAL 1.4). Known issue: Dolby Atmos (waiting for logs). Not fixable: SIM on/off switch (needs radio HAL 1.5), VoLTE/VoWiFi |
 | Forks | See [REPO-SETUP.md](REPO-SETUP.md) and `scripts/check-pins.sh`. Kernel `a668db21f3cf` (23.2) / `4d88c14d44e2` (24, + LZ4 zram, vidc 4K60 load fix, DT2W in AOD, 8 security backports); device `f4c18f4` (23.2) / `6150e11` (24); frameworks/av fork `8ba1024bfc` (24, 10-bit thumbnails); Launcher3 fork (issue #6) |
 | Upstream | [UPSTREAM.md](UPSTREAM.md): fixes owed to LineageOS and krazey (ExyHyperBrick), none reported yet |
@@ -56,12 +56,10 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
   `7b3950cbf3`, compat `9fb84fbd88`, Bluetooth `a3f9db83c1`), both models, feeds live. Wi-Fi zip clean-installed on
   the SM-T720. Open: OTA 20261122 → 20261208 not tested; check recents for lag (LineageOS enabled
   `enable_recents_window_blur`).
-- **Draft 2026-12-21:** `v24.0-20261221` (issue #8 fix device `e675b4e`, Bluetooth `770ac76b7e`, frameworks/av
-  `d4b3058ad1`, sepolicy_vndr `f84c1caf` keeping the legacy sdm710 policy, LineageOS sync incl. tzdb 2026f; SPL still
-  `2026-12-01`, kernel unchanged `4d88c14d44e2`), both models, files in `/mnt/build/releases/24.0-20261221/`. Local
-  update from 20261208 on the SM-T720 OK, issue #8 verified with a test user. Next: owner checks headset/Bluetooth
-  audio, publishes,
-  `ota-json.sh`, reply on issue #8, delete `/mnt/build/releases/24.0-20261208/`.
+- **Released 2026-12-22:** `v24.0-20261221` (issue #8 fix device `e675b4e`, issue closed; Bluetooth `770ac76b7e`,
+  frameworks/av `d4b3058ad1`, sepolicy_vndr `f84c1caf` keeping the legacy sdm710 policy, LineageOS sync incl. tzdb
+  2026f; SPL `2026-12-01`, kernel `4d88c14d44e2`), both models, feeds live. Local update from 20261208 on the SM-T720
+  OK. Open: headset/Bluetooth audio routing not checked (frameworks/av HIDL routability change).
 - **Next 24 build:** `repo sync` (push local fork merges first), re-merge LineageOS into the forks, January ASB.
 - **Released 2026-11-22:** `v24.0-20261122` (4K60 decode, 10-bit HEVC/AV1 thumbnails, half-size recents previews,
   rounded corners switch, DT2W in AOD, "Hey Google", LTE-only `enable_gl_backpressure=0`, recovery installer zip;
@@ -78,7 +76,7 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
 - **Released 2026-11-09:** `v24.0-20261109` (volume panel fix, verified on the SM-T720), feeds live.
 - **Released 2026-11-05:** `v24.0-20261105`, feeds live. #5 and #6 verified on the SM-T720 (WORKLOG); confirm with the
   reporters. Next 24 build: `repo sync`, merge LineageOS into the Bluetooth and Launcher3 forks, check for a new ASB.
-0. Owner's SM-T720 is on the 24.0-20261208 release build (clean install 2026-12-08, no root).
+0. Owner's SM-T720 is on the 24.0-20261221 release build (local update 2026-12-22, no root).
 1. LTE Dolby Atmos: engine and files identical to Wi-Fi, AudioFX and Twelve ruled out (WORKLOG 2026-10-25); need a longer
    unfiltered capture from an LTE user (request drafted) to see whether profile switches reach the engine on LTE.
 2. Report upstream ([UPSTREAM.md](UPSTREAM.md)), krazey first: BPF `LD_IND` R1, fuse-bpf umask, MADV_PAGEOUT dirty bit,

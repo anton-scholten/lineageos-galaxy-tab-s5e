@@ -2349,3 +2349,7 @@ themselves, not for a plain sideload.
   (created, switched to, removed afterwards): Settings and Display open, no switch, no crash. Denials only from an
   untrusted app (Syncthing) and one kernel `paramblk_device` read. Audio policy lists speaker, wired headset and
   headphones; headset and Bluetooth routing still to be checked by the owner.
+- Owner published `v24.0-20261221`. OTA feeds (`49b6b27`): 20261221 / 20261208 / 20261122 for both models, sha256
+  matches `SHA256SUMS`, download URLs answer. Issue #8 closed (owner: fixed, no confirmation needed). Pins updated
+  (device `e675b4e`, Bluetooth `770ac76b7e`, frameworks/av `d4b3058ad1`); deleted `/mnt/build/releases/24.0-20261208/`
+  (on GitHub Releases).
