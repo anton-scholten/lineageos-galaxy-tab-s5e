@@ -2332,3 +2332,11 @@ themselves, not for a plain sideload.
     reverted in `f84c1caf`, so `SEPolicy.mk` is unchanged for our 4.9 build. Missed by the 2026-12-08 check.
 - Nothing new: device (common and both models), kernel, vendor (Muppets), system/core, vold, compat.
 - Device `e675b4e` (issue #8) still local too. Push all four before `repo sync`, then `check-pins.sh`.
+- `repo sync` failed on libcore, external/cldr, external/icu, system/timezone ("hooks is different", moved from AOSP to
+  LineageOS, tzdb 2026f); all four clean, `--force-sync` on them, then a full sync OK. Fork tips survived.
+- Release build (`scripts/build-all.sh`): Wi-Fi 03:22-08:20, LTE 08:20-11:06, release props verified, `SHA256SUMS`
+  OK, SPL `2026-12-01` (no January ASB yet). vendor/lineage's new `kernel.mk` changes built fine. Files in
+  `/mnt/build/releases/24.0-20261221/`. Not tested on the tablet.
+- Notes `release/NOTES-24.0-20261221.md`; draft release `v24.0-20261221` uploaded (9 files, sizes match).
+  Next: test (OTA from 20261208 is the best test; issue #8 with a second user; audio routing), owner publishes, then
+  `ota-json.sh`, then reply on issue #8.

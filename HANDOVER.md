@@ -56,12 +56,12 @@ Test kernels: build in a tree (`m bootimage`), swap the kernel into the installe
   `7b3950cbf3`, compat `9fb84fbd88`, Bluetooth `a3f9db83c1`), both models, feeds live. Wi-Fi zip clean-installed on
   the SM-T720. Open: OTA 20261122 → 20261208 not tested; check recents for lag (LineageOS enabled
   `enable_recents_window_blur`).
-- **Next 24 build:** `repo sync`, re-merge LineageOS into the forks (sync rebases or resets local merges: push them
-  before syncing again), check for the January ASB.
-  Includes device `e675b4e` (issue #8, Settings crash for secondary users, corners switch provider), test with a
-  second user, then reply on issue #8. Also local from the 2026-12-21 upstream check: Bluetooth `770ac76b7e`,
-  frameworks/av `d4b3058ad1` (test audio routing), sepolicy_vndr `f84c1caf` (keeps the legacy sdm710 policy). Push
-  all four before syncing.
+- **Draft 2026-12-21:** `v24.0-20261221` (issue #8 fix device `e675b4e`, Bluetooth `770ac76b7e`, frameworks/av
+  `d4b3058ad1`, sepolicy_vndr `f84c1caf` keeping the legacy sdm710 policy, LineageOS sync incl. tzdb 2026f; SPL still
+  `2026-12-01`, kernel unchanged `4d88c14d44e2`), both models, files in `/mnt/build/releases/24.0-20261221/`. Not
+  tested on the tablet. Next: test (OTA from 20261208, second user opens Settings, audio routing), owner publishes,
+  `ota-json.sh`, reply on issue #8, delete `/mnt/build/releases/24.0-20261208/`.
+- **Next 24 build:** `repo sync` (push local fork merges first), re-merge LineageOS into the forks, January ASB.
 - **Released 2026-11-22:** `v24.0-20261122` (4K60 decode, 10-bit HEVC/AV1 thumbnails, half-size recents previews,
   rounded corners switch, DT2W in AOD, "Hey Google", LTE-only `enable_gl_backpressure=0`, recovery installer zip;
   kernel `b7f69bb8d4ef`, device `6150e11`, new frameworks/av fork `8ba1024bfc`), both models, feeds live. Wi-Fi zip
