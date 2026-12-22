@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1797859841,
+    "type": "unofficial",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "lineage-24.0-20261221-UNOFFICIAL-gts4lv.zip",
+        "sha256": "f3d5a0087245aac6e176ba9e4b87ba045a7bda401d31c38ae339b128394cf03e",
+        "size": 1209572787,
+        "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261221/lineage-24.0-20261221-UNOFFICIAL-gts4lv.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37
+      }
+    ]
+  },
+  {
     "datetime": 1796746890,
     "type": "unofficial",
     "version": "24.0",
@@ -24,21 +39,6 @@
         "sha256": "b06b9c9371a252adf6c517d2c1981305bd691b0b9fa0ba0267a30ddf96231888",
         "size": 1208297208,
         "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261122/lineage-24.0-20261122-UNOFFICIAL-gts4lv.zip",
-        "os_patch_level": "2026-11-01",
-        "os_sdk_level": 37
-      }
-    ]
-  },
-  {
-    "datetime": 1795157805,
-    "type": "unofficial",
-    "version": "24.0",
-    "files": [
-      {
-        "filename": "lineage-24.0-20261120-UNOFFICIAL-gts4lv.zip",
-        "sha256": "2a3f5385e73f91102364176310c10ea2eedf39948309a74a0ae70a62fdcd2f12",
-        "size": 1208279193,
-        "url": "https://github.com/anton-scholten/lineageos-galaxy-tab-s5e/releases/download/v24.0-20261120/lineage-24.0-20261120-UNOFFICIAL-gts4lv.zip",
         "os_patch_level": "2026-11-01",
         "os_sdk_level": 37
       }
